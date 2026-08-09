@@ -13,6 +13,13 @@
 
 Turns the clipboard URL (or an argument) into a QR code you can scan to open a build/link on a real device. Saves a PNG and opens it. Requires `qrcode` (pip install "qrcode[pil]").
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="QRBeam screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
