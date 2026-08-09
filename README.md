@@ -13,6 +13,15 @@
 
 Turns the clipboard URL (or an argument) into a QR code you can scan to open a build/link on a real device. Saves a PNG and opens it. Requires `qrcode` (pip install "qrcode[pil]").
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/QRBeam.git
+cd QRBeam
+```
+
 ## Usage
 
 ```bash
@@ -24,6 +33,10 @@ python3 qr_beam.py --about
 ## Requirements
 
 - qrcode — `python3 -m pip install --user "qrcode[pil]"`
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
