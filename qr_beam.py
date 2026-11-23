@@ -38,11 +38,22 @@ def main():
     except ImportError:
         print('QRBeam needs the qrcode library:  python3 -m pip install --user "qrcode[pil]"')
         sys.exit(1)
+    looks_like_url = text.startswith(("http://", "https://"))
+    if not looks_like_url:
+        print("  ! not a URL: the PNG keeps this text in plain form", file=sys.stderr)
+    try:
+        img = qrcode.make(text)
+    except qrcode.exceptions.DataOverflowError:
+        print(f"too long for a QR code ({len(text.encode())} bytes)", file=sys.stderr); sys.exit(1)
     OUT.mkdir(parents=True, exist_ok=True)
-    dest = OUT / f"qr-{datetime.now().strftime('%Y%m%d-%H%M%S')}.png"
-    img = qrcode.make(text)
+    stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
+    dest = OUT / f"qr-{stamp}.png"
+    n = 1
+    while dest.exists():
+        n += 1
+        dest = OUT / f"qr-{stamp}-{n}.png"
     img.save(dest)
-    print(f"  ✓ {dest}  ({text[:60]})")
+    print(f"  ✓ {dest}  ({text[:60] if looks_like_url else f'{len(text)} chars'})")
     subprocess.run(["open", str(dest)], check=False)
 
 
