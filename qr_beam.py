@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-qr_beam.py — QRBeam (SudarshanTechLabs)   [UNVERIFIED — needs `qrcode`]
+qr_beam.py — QRBeam (SudarshanTechLabs)   [needs `qrcode`]
 
 Turns the clipboard URL (or an argument) into a QR code you can scan to open a build/link
 on a real device. Saves a PNG and opens it. Requires `qrcode` (pip install "qrcode[pil]").
@@ -17,7 +17,7 @@ from datetime import datetime
 
 OUT = Path.home() / "Documents" / "QRBeam"
 ABOUT = ("\n  QRBeam v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def clipboard() -> str:
